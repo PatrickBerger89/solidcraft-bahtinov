@@ -1,0 +1,6 @@
+{
+  "entry": "panneau",
+  "description": "panneau-case",
+  "params": {"panel": "bahtinov", "event": "change", "path": "/masque/aperture", "row": null, "value": 70},
+  "expect": {}
+}

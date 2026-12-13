@@ -1,0 +1,6 @@
+{
+  "entry": "masque",
+  "description": "newton-200",
+  "params": {"instrument": "newton", "aperture": 200, "focal": 1000, "obstruction": 50, "tube_out": 230},
+  "expect": {}
+}

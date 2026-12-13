@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "bahtinov",
+  "name": "Masque de Bahtinov / Bahtinov mask",
+  "kind": "plugin",
+  "version": "1.2.1",
+  "licence": "MIT",
+  "min_app_version": "0.51.0",
+  "summary": "Printable Bahtinov focusing mask for refractors, Newtonians and Schmidt-Cassegrains, over or into the tube, with a live panel.",
+  "description": "README.md",
+  "category": "hobby",
+  "tags": [
+    "bahtinov",
+    "focusing-mask",
+    "telescope",
+    "astronomy",
+    "astrophotography",
+    "refractor",
+    "newtonian",
+    "3d-printing",
+    "parametric"
+  ],
+  "permissions": [
+    "commands:body",
+    "commands:browser",
+    "commands:component",
+    "commands:document",
+    "commands:joint",
+    "commands:model",
+    "commands:occurrence",
+    "commands:plugin",
+    "commands:sketch",
+    "commands:solid",
+    "commands:storage",
+    "commands:timeline"
+  ],
+  "files": [
+    {
+      "asset": "bahtinov-1.2.1.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/couverture.png",
+      "role": "image"
+    }
+  ]
+}

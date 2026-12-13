@@ -1,0 +1,24 @@
+[package]
+name = "bahtinov"
+version = "1.2.1"
+edition.workspace = true
+license.workspace = true
+description = "Masque de Bahtinov / Bahtinov mask, un plugin SolidCraft : masque de mise au point à imprimer pour lunette ou télescope"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[example]]
+name = "bahtinov-manifest"
+path = "examples/manifest.rs"
+
+[dependencies]
+omicore.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen.workspace = true
+
+[dev-dependencies]
+omicore = { workspace = true, features = ["fake"] }

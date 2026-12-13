@@ -1,0 +1,6 @@
+{
+  "entry": "masque",
+  "description": "sct-anglais",
+  "params": {"lang": "en", "instrument_en": "sct", "aperture_en": 203, "focal_en": 2032, "obstruction_en": 70, "factor_en": 200, "tube_out_en": 228},
+  "expect": {}
+}

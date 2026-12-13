@@ -1,0 +1,6 @@
+{
+  "entry": "masque",
+  "description": "plaque-seule",
+  "params": {"mount": "plate", "tabs": 0},
+  "expect": {}
+}
