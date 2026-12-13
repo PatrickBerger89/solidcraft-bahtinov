@@ -5,8 +5,7 @@
 ## Français
 
 Un bouton **Masque / Mask** dans le ruban. Il fait un masque de Bahtinov à imprimer, d'une seule
-pièce, posé à plat comme il s'imprime : la plaque des fentes sur le plateau, la collerette ou le
-rebord vers le haut.
+pièce.
 
 Devant l'objectif, le masque donne trois aigrettes autour d'une étoile brillante. La mise au point
 est faite quand l'aigrette du milieu passe exactement entre les deux autres.
@@ -52,8 +51,7 @@ La fenêtre s'ouvre dans la dernière langue employée.
 
 ## English
 
-A **Masque / Mask** button in the ribbon. It makes a printable Bahtinov mask in one piece, lying
-flat as it prints: the slotted plate on the bed, the collar or rim upwards.
+A **Masque / Mask** button in the ribbon. It makes a printable Bahtinov mask in one piece.
 
 In front of the objective, the mask gives three spikes round a bright star. Focus is reached when
 the middle spike runs exactly between the other two.
