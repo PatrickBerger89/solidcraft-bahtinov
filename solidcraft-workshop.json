@@ -3,7 +3,7 @@
   "id": "bahtinov",
   "name": "Masque de Bahtinov / Bahtinov mask",
   "kind": "plugin",
-  "version": "1.2.1",
+  "version": "1.2.3",
   "licence": "MIT",
   "min_app_version": "0.51.0",
   "summary": "Printable Bahtinov focusing mask for refractors, Newtonians and Schmidt-Cassegrains, over or into the tube, with a live panel.",
@@ -36,7 +36,7 @@
   ],
   "files": [
     {
-      "asset": "bahtinov-1.2.1.zip",
+      "asset": "bahtinov-1.2.3.zip",
       "role": "package"
     },
     {

@@ -3,9 +3,9 @@
 //!
 //! La fenêtre est en français ou en anglais, au choix en haut ([`langue`]) ; le plugin retient la
 //! dernière langue employée dans le réglage par utilisateur de SolidCraft (`user-storage@0.1`).
-//! Un masque se modifie après coup (« Modifier un masque ») : sa fenêtre se rouvre avec ses
-//! réglages, et le masque change sur place (l'édition d'omicore). Le panneau du masque, rangé à
-//! droite, refait le dernier masque à chaque case changée ([`panneau`]).
+//! Le panneau du masque, rangé à droite, refait le dernier masque sur place à chaque case changée
+//! ([`panneau`]), par l'édition d'omicore : chaque masque fait garde ses réglages dans le dessin.
+//! L'entrée `edit` de l'édition (le bouton « Modifier ») n'est pas dans le manifeste.
 
 pub mod grille;
 pub mod langue;
@@ -64,9 +64,6 @@ fn group_icon(_: &str) -> &'static str {
     "icons/masque.svg"
 }
 
-/// L'adresse du mode d'emploi, et sa partie sur la modification d'un masque.
-pub const README: &str = "https://github.com/PatrickBerger89/solidcraft-bahtinov";
-
 fn forms() -> Vec<omicore::schema::Entry> {
     vec![masque::entry()]
 }
@@ -78,7 +75,7 @@ fn run(host: &mut dyn Host, entry: &str, params: &Value) -> Result<Value, Failur
     }
 }
 
-/// Les masques restent modifiables : l'entrée `edit` rouvre la fenêtre d'un masque choisi.
+/// L'édition d'omicore, pour le panneau. Son entrée `edit` n'est pas proposée.
 pub const EDIT: Edit = Edit::new(&META, &["masque"], forms, run).naming(
     "mask",
     "Modifier un masque / Edit a mask",
@@ -94,11 +91,11 @@ pub trait Prefs {
     fn set(&mut self, key: &str, value: Value);
 }
 
-/// Le `plugin.json` du plugin : sans dépôt de mises à jour, avec le réglage par utilisateur, le
-/// lien de l'entrée `edit` vers ce mode d'emploi, et le panneau avec ses deux entrées.
+/// Le `plugin.json` du plugin : sans dépôt de mises à jour ni bouton « Modifier », avec le
+/// réglage par utilisateur et le panneau avec ses deux entrées.
 pub fn plugin_json() -> String {
-    let text = EDIT.manifest(&OWN, true);
-    let text = text.replace(&format!("https://github.com/omigamedev/{}#", META.id), &format!("{README}#"));
+    let entries: Vec<_> = EDIT.written().into_iter().filter(|e| e.name != "edit").collect();
+    let text = omicore::manifest::manifest(&META, &entries, &EDIT.commands(&OWN), true);
     let mut json: Value = serde_json::from_str(&text).expect("manifeste JSON");
     if let Some(map) = json.as_object_mut() {
         map.shift_remove("updates");
@@ -153,7 +150,7 @@ fn inner_hook(_: &mut dyn Host, entry: &str, values: &Value) -> Result<Value, Fa
 }
 
 /// La réponse au dialogue pour l'entrée `entry` : la langue s'ouvre sur la dernière employée,
-/// sauf pour un masque qu'on modifie, qui garde la sienne.
+/// sauf pour un masque que le panneau refait, qui garde la sienne.
 pub fn update_fields(host: &mut dyn Host, prefs: &mut dyn Prefs, entry: &str, values: &Value) -> Result<Value, Failure> {
     let mut out = EDIT.hook(host, entry, values, inner_hook)?;
     if entry == "masque" {

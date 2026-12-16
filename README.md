@@ -33,12 +33,6 @@ est faite quand l'aigrette du milieu passe exactement entre les deux autres.
 
 À la fin, la réponse du plugin donne le pas, la largeur des fentes et leur nombre dans chaque zone.
 
-<a id="modifier-un-masque"></a>
-### Modifier un masque
-
-Le bouton **Modifier un masque / Edit a mask** : choisissez le masque ou l'une de ses faces, sa
-fenêtre s'ouvre avec ses réglages, et le masque change sur place.
-
 ### Panneau du masque
 
 Le bouton **Panneau / Panel** range à droite un panneau de cases à chiffres : ouverture, focale,
@@ -79,11 +73,6 @@ the middle spike runs exactly between the other two.
 
 At the end, the plugin's reply gives the pitch, the slot width and the number of slots in each
 zone.
-
-### Editing a mask
-
-The **Modifier un masque / Edit a mask** button: pick the mask or one of its faces, its window
-opens with its settings, and the mask changes in place.
 
 ### Mask panel
 

@@ -191,8 +191,9 @@ fn manifeste_du_panneau() {
     assert!(json["capabilities"].as_array().unwrap().contains(&json!("ui@0.1")));
     assert_eq!(json["runtime"]["ui"], panneau::declarations());
     let names: Vec<&str> = json["runtime"]["entries"].as_array().unwrap().iter().map(|e| e["name"].as_str().unwrap()).collect();
-    assert_eq!(names, ["masque", "edit", "afficher", "panneau"]);
-    assert_eq!(json["runtime"]["ribbon_groups"][0]["entries"], json!(["masque", "edit", "afficher"]));
+    assert_eq!(names, ["masque", "afficher", "panneau"]);
+    assert!(!plugin_json().contains("icons/edit.svg"), "pas de bouton Modifier");
+    assert_eq!(json["runtime"]["ribbon_groups"][0]["entries"], json!(["masque", "afficher"]));
 }
 
 #[test]

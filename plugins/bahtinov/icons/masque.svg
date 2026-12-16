@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="29" fill="#34465b"/>
-  <circle cx="32" cy="32" r="21.2" fill="none" stroke="#ffffff" stroke-width="1"/>
-  <path d="M12.3 28.8L51.7 28.8 M13.6 24.2L50.4 24.2 M16.3 19.6L47.7 19.6 M21.5 15.0L42.5 15.0 M34.6 36.3L39.2 34.6 M34.6 41.2L51.8 34.9 M34.6 46.1L50.2 40.4 M34.6 51.0L45.1 47.1 M24.8 34.6L29.4 36.3 M12.2 34.9L29.4 41.2 M13.8 40.4L29.4 46.1 M18.9 47.1L29.4 51.0" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+  <circle cx="32" cy="32" r="29" fill="#328bd3" stroke="#34465b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 3L32 61L36 61L36 3Z" fill="#236ead"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#34465b" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="21.2" fill="none" stroke="#34465b" stroke-width="1.2"/>
+  <path d="M12.3 28.8L51.7 28.8 M13.6 24.2L50.4 24.2 M16.3 19.6L47.7 19.6 M21.5 15.0L42.5 15.0 M34.6 36.3L39.2 34.6 M34.6 41.2L51.8 34.9 M34.6 46.1L50.2 40.4 M34.6 51.0L45.1 47.1 M24.8 34.6L29.4 36.3 M12.2 34.9L29.4 41.2 M13.8 40.4L29.4 46.1 M18.9 47.1L29.4 51.0" fill="none" stroke="#34465b" stroke-width="2.3"/>
 </svg>
