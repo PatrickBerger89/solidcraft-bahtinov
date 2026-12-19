@@ -56,7 +56,7 @@ pub const META: omicore::manifest::Meta = omicore::manifest::Meta {
     version: env!("CARGO_PKG_VERSION"),
     description: "Masque de Bahtinov à imprimer pour lunette ou télescope, qui coiffe le tube ou entre dedans. / Printable Bahtinov focusing mask for refractors and telescopes, over or into the tube.",
     min_host_version: "0.51.0",
-    updates: "",
+    updates: "PatrickBerger89/solidcraft-bahtinov",
     group_icon,
 };
 
@@ -91,14 +91,13 @@ pub trait Prefs {
     fn set(&mut self, key: &str, value: Value);
 }
 
-/// Le `plugin.json` du plugin : sans dépôt de mises à jour ni bouton « Modifier », avec le
+/// Le `plugin.json` du plugin : avec son dépôt de mises à jour, sans bouton « Modifier », avec le
 /// réglage par utilisateur et le panneau avec ses deux entrées.
 pub fn plugin_json() -> String {
     let entries: Vec<_> = EDIT.written().into_iter().filter(|e| e.name != "edit").collect();
     let text = omicore::manifest::manifest(&META, &entries, &EDIT.commands(&OWN), true);
     let mut json: Value = serde_json::from_str(&text).expect("manifeste JSON");
     if let Some(map) = json.as_object_mut() {
-        map.shift_remove("updates");
         if let Some(caps) = map.get_mut("capabilities").and_then(Value::as_array_mut) {
             caps.push(Value::from("user-storage@0.1"));
             caps.push(Value::from("ui@0.1"));

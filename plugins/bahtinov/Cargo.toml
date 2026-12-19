@@ -1,6 +1,6 @@
 [package]
 name = "bahtinov"
-version = "1.2.3"
+version = "1.2.4"
 edition.workspace = true
 license.workspace = true
 description = "Masque de Bahtinov / Bahtinov mask, un plugin SolidCraft : masque de mise au point à imprimer pour lunette ou télescope"

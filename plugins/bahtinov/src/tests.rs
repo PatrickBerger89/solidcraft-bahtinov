@@ -56,7 +56,7 @@ use omicore::edit;
 fn manifeste() {
     assert_eq!(EDIT.commands(&OWN), COMMANDS.to_vec());
     let json: Value = serde_json::from_str(&plugin_json()).unwrap();
-    assert!(json.get("updates").is_none());
+    assert_eq!(json["updates"], serde_json::json!({"github": "PatrickBerger89/solidcraft-bahtinov"}));
     assert!(json["capabilities"].as_array().unwrap().contains(&json!("user-storage@0.1")));
     let text = plugin_json();
     assert!(!text.contains("omigamedev"), "lien du mode d'emploi");
